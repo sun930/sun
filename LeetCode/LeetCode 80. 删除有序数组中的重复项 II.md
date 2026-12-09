@@ -37,16 +37,16 @@
 ```
 ## 代码
 ```csharp
-public class Solution {
-    public int RemoveDuplicates(int[] nums) {
-        int slow = 0;
-        for (int fast = 0; fast < nums.Length; fast++) {
-            if (slow < 2 || nums[slow - 2] != nums[fast]) {
-                nums[slow] = nums[fast];
-                slow++;
-            }
+public int RemoveDuplicates(int[] nums) {
+    int n = nums.Length;
+    if (n <= 2) return n;
+    int slow = 2;
+    for (int fast = 2; fast < n; fast++) {
+        if (nums[fast] != nums[slow - 2]) {
+            nums[slow] = nums[fast];
+            slow++;
         }
-        return slow;
     }
+    return slow;
 }
 ```
