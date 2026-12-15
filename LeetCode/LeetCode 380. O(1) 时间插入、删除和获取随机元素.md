@@ -1,3 +1,11 @@
+- 字典（Dictionary）：可以快速判断一个数有没有、增删 O (1)，但是**不能随机抽一个数**。想随机拿要遍历，很慢。
+- 动态列表 List：可以按下标随机拿（`list[下标]`，刚好满足 `getRandom`）。但是如果你删掉中间某个位置，后面元素全部往前挪 → O (n)，超时。
+
+ 所以搭配使用：
+
+1. `List<int> _nums`：存放所有真实数字，用来随机取值
+2. `Dictionary<int, int> _map`：存【值 → 它在 List 里面的下标】，用来快速找位置
+
 ## Insert 插入
 
 逻辑：
@@ -59,5 +67,6 @@ public bool Remove(int val)
 
     return true;
 }
+
 
 ```
