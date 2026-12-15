@@ -29,3 +29,35 @@ public int GetRandom()
 }
 ```
 ## Remove 删除
+如果直接删 List 中间元素，代价很高。 **技巧：把要删的元素和列表最后一个元素交换，然后直接删掉列表末尾！删末尾是 O (1)**
+
+一步一步走： 假设现在 `_nums = [5, 1, 3]`，map：`5→0，1→1，3→2` 现在要删掉 `val = 1`
+
+1. 拿到要删的值的下标：`idx = 1`
+2. 拿到列表最后一个值：`lastVal = 3`
+3. 把列表下标 1 的位置覆盖成 3：`_nums[1] = 3`
+4. 更新字典：3 现在跑到下标 1 了，`_valToIndex[3] = 1`
+5. 删掉 List 最后一个元素
+6. 在字典删掉 `val=1` 的记录
+```csharp
+
+public bool Remove(int val)
+{
+    if (!_valToIndex.ContainsKey(val))
+        return false;
+
+    int idx = _valToIndex[val];
+    int lastVal = _nums[_nums.Count - 1];
+
+    // 末尾元素挪到被删除位置，更新它的下标记录
+    _nums[idx] = lastVal;
+    _valToIndex[lastVal] = idx;
+
+    // 砍掉尾巴 + 删除字典记录
+    _nums.RemoveAt(_nums.Count - 1);
+    _valToIndex.Remove(val);
+
+    return true;
+}
+
+```
