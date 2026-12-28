@@ -46,3 +46,33 @@ answer[i] = (nums[0] × nums[1] × ... × nums[i-1])   ← i 左边所有数的�
 | 0   | 1       | `1 × 24 = 24`      | right = 24×1 = 24 |
 
 最终 `answer = [24, 12, 8, 6]` ✅
+
+## 四、C# 代码
+```csharp
+public class Solution
+{
+    public int[] ProductExceptSelf(int[] nums)
+    {
+        int n = nums.Length;
+        int[] answer = new int[n];
+
+        // 第一遍：从左往右，answer[i] 先存「i 左边所有数的乘积」
+        int left = 1;
+        for (int i = 0; i < n; i++)
+        {
+            answer[i] = left;        // 先记下左边乘积
+            left *= nums[i];         // 再把当前数乘进 left，供下一个位置用
+        }
+
+        // 第二遍：从右往左，把「i 右边所有数的乘积」乘上去
+        int right = 1;
+        for (int i = n - 1; i >= 0; i--)
+        {
+            answer[i] *= right;      // 左边乘积 × 右边乘积 = 最终答案
+            right *= nums[i];        // 更新 right，供下一个位置用
+        }
+
+        return answer;
+    }
+}
+```
